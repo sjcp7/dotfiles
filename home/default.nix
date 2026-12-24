@@ -16,6 +16,7 @@
     ./dev/java.nix
     ./dev/node.nix
     ./dev/python.nix
+    ./nixvim
   ];
 
   home.username = user;

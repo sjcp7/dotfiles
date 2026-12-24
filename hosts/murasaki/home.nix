@@ -6,6 +6,15 @@
     git.enable = true;
     zsh.enable = true;
 
+    nixvim = {
+      enable = true;
+      claude.enable = true;
+      languages = {
+        java = true;
+        typescript = true;
+      };
+    };
+
     dev = {
       agents.enable = true;
       c.enable = true;

@@ -23,6 +23,17 @@ tsuki_config/ old ThinkPad config, kept as reference until it is ported
 
 New files must be `git add`ed before Nix can see them.
 
+## Neovim
+
+Press Space and wait: a menu shows the keybindings. They are all in
+`home/nixvim/keymaps.nix`. Languages are switches in `hosts/<name>/home.nix`:
+
+```nix
+my.nixvim.languages.rust = true;
+```
+
+`portable/` holds plain files that also work without Nix, such as the 42 header.
+
 ## Adding things
 
 - **A tool:** add it to a module in `home/`.
