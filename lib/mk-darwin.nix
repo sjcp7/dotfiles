@@ -26,6 +26,8 @@ inputs.nix-darwin.lib.darwinSystem {
       home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;
+        # Move a file that is in the way aside instead of failing.
+        backupFileExtension = "before-nix";
         extraSpecialArgs = { inherit inputs user; };
         users.${user}.imports = [
           ../home

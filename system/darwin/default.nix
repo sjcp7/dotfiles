@@ -10,6 +10,12 @@
     home = "/Users/${user}";
   };
 
+  # home/core/zsh.nix sets up the prompt and completion, so skip them here.
+  programs.zsh = {
+    promptInit = "";
+    enableGlobalCompInit = false;
+  };
+
   # The user that Homebrew and the macOS defaults apply to.
   system.primaryUser = user;
 

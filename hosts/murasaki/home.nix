@@ -2,7 +2,9 @@
 {
   my = {
     cli.enable = true;
+    ghostty.enable = true;
     git.enable = true;
+    zsh.enable = true;
 
     dev = {
       agents.enable = true;
@@ -13,6 +15,11 @@
       python.enable = true;
     };
   };
+
+  # OrbStack's command-line tools.
+  programs.zsh.profileExtra = ''
+    source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+  '';
 
   # Compatibility marker, not a version to upgrade. Leave it alone.
   home.stateVersion = "25.11";

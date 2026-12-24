@@ -15,5 +15,12 @@ in
       gcc
       norminette
     ];
+
+    # Name and email for the 42 header plugin.
+    programs.zsh.shellAliases.vim = lib.concatStringsSep " " [
+      "vim"
+      "--cmd \"let g:user42='samupedr'\""
+      "--cmd \"let g:mail42='samupedr@student.42luanda.com'\""
+    ];
   };
 }

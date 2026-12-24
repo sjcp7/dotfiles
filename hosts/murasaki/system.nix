@@ -14,6 +14,7 @@
       # Development
       "bruno"
       "datagrip"
+      "ghostty"
       "intellij-idea"
       "iterm2"
       "orbstack"
