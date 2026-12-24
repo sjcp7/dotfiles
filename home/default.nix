@@ -1,0 +1,24 @@
+# Loads every home module. Each one stays off until a host enables it.
+{
+  pkgs,
+  user,
+  ...
+}:
+{
+  imports = [
+    ./core/cli.nix
+    ./core/git.nix
+    ./dev/agents.nix
+    ./dev/c.nix
+    ./dev/go.nix
+    ./dev/java.nix
+    ./dev/node.nix
+    ./dev/python.nix
+  ];
+
+  home.username = user;
+  home.homeDirectory =
+    if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${user}" else "/home/${user}";
+
+  programs.home-manager.enable = true;
+}

@@ -1,0 +1,33 @@
+# dotfiles
+
+One flake for all my machines.
+
+```text
+flake.nix     inputs and the list of machines
+lib/          helpers that build a machine
+hosts/        one folder per machine: which switches are on
+system/       macOS and NixOS modules
+home/         home-manager modules (work on any OS)
+tsuki_config/ old ThinkPad config, kept as reference until it is ported
+```
+
+## Everyday use
+
+| Command | What it does |
+|---|---|
+| `make diff` | Build, then show what would change |
+| `make switch` | Build and activate |
+| `make update` | Update pinned inputs (then `diff` and `switch`) |
+| `make apps` | Update Homebrew apps |
+| `make fmt` | Format the Nix files |
+
+New files must be `git add`ed before Nix can see them.
+
+## Adding things
+
+- **A tool:** add it to a module in `home/`.
+- **A Mac app:** add the cask to `hosts/<name>/system.nix`. Removing it from the
+  list uninstalls the app but keeps its settings.
+- **A module:** create a file with a `my.<name>.enable` option, import it in
+  `home/default.nix`, and turn it on in `hosts/<name>/home.nix`.
+- **A Mac:** create `hosts/<name>/` and add a line to `flake.nix`.
