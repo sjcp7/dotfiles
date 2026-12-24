@@ -4,6 +4,8 @@
     cli.enable = true;
     ghostty.enable = true;
     git.enable = true;
+    theme.enable = true;
+    tmux.enable = true;
     zsh.enable = true;
 
     nixvim = {

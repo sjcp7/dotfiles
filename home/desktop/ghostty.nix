@@ -10,10 +10,8 @@ in
 {
   options.my.ghostty.enable = lib.mkEnableOption "the Ghostty terminal";
 
+  # Colours and fonts come from theme.nix.
   config = lib.mkIf cfg.enable {
-    home.packages = [ pkgs.nerd-fonts.iosevka ];
-    fonts.fontconfig.enable = true;
-
     programs.ghostty = {
       enable = true;
 
@@ -21,9 +19,6 @@ in
       package = if pkgs.stdenv.hostPlatform.isDarwin then null else pkgs.ghostty;
 
       settings = {
-        theme = "Gruvbox Dark";
-        font-family = "Iosevka Nerd Font";
-        font-size = 15;
         window-padding-x = 8;
         window-padding-y = 8;
       };

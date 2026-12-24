@@ -14,7 +14,6 @@ in
     home.packages =
       with pkgs;
       [
-        tmux
         github-cli
         pre-commit
       ]

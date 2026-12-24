@@ -1,4 +1,5 @@
-# How Neovim looks: theme, bars, file tree, start screen.
+# How Neovim looks: bars, file tree, start screen. Colours come from
+# desktop/theme.nix.
 { config, lib, ... }:
 let
   # A start screen button.
@@ -13,8 +14,6 @@ let
 in
 {
   programs.nixvim = lib.mkIf config.my.nixvim.enable {
-    colorschemes.gruvbox.enable = true;
-
     plugins = {
       web-devicons.enable = true;
       lualine.enable = true;

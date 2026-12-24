@@ -1,0 +1,85 @@
+# One theme and set of fonts for every program, applied by Stylix.
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  cfg = config.my.theme;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
+
+  # The full set includes 300 MB of Chinese, Japanese and Korean fonts.
+  plex = pkgs.ibm-plex.override {
+    families = [
+      "sans"
+      "serif"
+    ];
+  };
+in
+{
+  imports = [ inputs.stylix.homeModules.stylix ];
+
+  options.my.theme = {
+    enable = lib.mkEnableOption "the shared theme and fonts";
+
+    scheme = lib.mkOption {
+      type = lib.types.str;
+      default = "gruvbox-dark-medium";
+      example = "catppuccin-mocha";
+      description = "A theme from https://tinted-theming.github.io/tinted-gallery";
+    };
+  };
+
+  config = lib.mkIf cfg.enable {
+    stylix = {
+      enable = true;
+
+      # Only theme the programs listed here. By default Stylix also writes
+      # files for many programs that are not installed.
+      autoEnable = false;
+      targets =
+        lib.genAttrs
+          [
+            "font-packages"
+            "fontconfig"
+            "fzf"
+            "ghostty"
+            "nixvim"
+            "starship"
+            "tmux"
+          ]
+          (_: {
+            enable = true;
+          });
+
+      overlays.enable = false; # packages are configured by the system
+      base16Scheme = "${pkgs.base16-schemes}/share/themes/${cfg.scheme}.yaml";
+
+      fonts = {
+        monospace = {
+          name = "Iosevka Nerd Font";
+          package = pkgs.nerd-fonts.iosevka;
+        };
+        sansSerif = {
+          name = "IBM Plex Sans";
+          package = plex;
+        };
+        serif = {
+          name = "IBM Plex Serif";
+          package = plex;
+        };
+
+        # macOS already has its own emoji font.
+        emoji = lib.mkIf isDarwin {
+          name = "Apple Color Emoji";
+          package = pkgs.emptyDirectory;
+        };
+
+        # Stylix scales this by 4/3 on macOS, so this is size 15 in Ghostty.
+        sizes.terminal = if isDarwin then 11.25 else 11;
+      };
+    };
+  };
+}

@@ -8,8 +8,10 @@
   imports = [
     ./core/cli.nix
     ./core/git.nix
+    ./core/tmux.nix
     ./core/zsh.nix
     ./desktop/ghostty.nix
+    ./desktop/theme.nix
     ./dev/agents.nix
     ./dev/c.nix
     ./dev/go.nix

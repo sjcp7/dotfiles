@@ -32,7 +32,19 @@ Press Space and wait: a menu shows the keybindings. They are all in
 my.nixvim.languages.rust = true;
 ```
 
-`portable/` holds plain files that also work without Nix, such as the 42 header.
+`portable/` holds plain files that also work without Nix, such as the tmux
+config and the 42 header.
+
+## Theme
+
+Gruvbox is the default, set in `home/desktop/theme.nix`. A machine can pick
+another one from the [gallery](https://tinted-theming.github.io/tinted-gallery):
+
+```nix
+my.theme.scheme = "catppuccin-mocha";
+```
+
+A newly added program must be listed under `targets` there to be themed.
 
 ## Adding things
 
