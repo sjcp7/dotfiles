@@ -30,6 +30,7 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
       btop # processes
+      libnotify # notify-send
       wiremix # sound
       yazi # files
       screenshot

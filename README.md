@@ -40,6 +40,7 @@ config and the 42 header.
 
 `vm-42` is the x86 version for school, `vm-42-arm` the same VM on the Mac. The
 first login is `samupedr` with the password `changeme`; change it with `passwd`.
+`make vm` keeps the VM's files in `vm-42.qcow2`; delete that file to start fresh.
 Hyprland's shortcuts are in `home/desktop/hyprland/hyprland.lua`, and Sway uses
 the same ones.
 

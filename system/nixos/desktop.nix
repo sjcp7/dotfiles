@@ -8,6 +8,17 @@
 }:
 let
   cfg = config.my.desktop;
+
+  # What the login screen offers. Hyprland also ships a "uwsm" entry that
+  # needs extra software, so list only these.
+  sessions = pkgs.runCommand "login-sessions" { } (
+    ''
+      mkdir -p $out
+    ''
+    + lib.concatMapStrings (name: ''
+      cp ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions/${name}.desktop $out/
+    '') (lib.optional cfg.hyprland.enable "hyprland" ++ lib.optional cfg.sway.enable "sway")
+  );
 in
 {
   options.my.desktop = {
@@ -34,7 +45,7 @@ in
       settings.default_session.command = lib.concatStringsSep " " [
         (lib.getExe pkgs.tuigreet)
         "--time --remember --remember-session"
-        "--sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
+        "--sessions ${sessions}"
       ];
     };
 

@@ -45,6 +45,9 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    # The file tree writes its log here and complains if the folder is missing.
+    xdg.dataFile."nvim/.keep".text = "";
+
     programs.nixvim = {
       enable = true;
       defaultEditor = true;

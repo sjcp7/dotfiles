@@ -56,15 +56,18 @@ hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + R", hl.dsp.layout("colresize +conf")) -- next column width
 
--- Focus with h j k l, move with Shift
+-- Focus with h j k l, move with Shift. Super Ctrl h/l stacks a window into
+-- the column next to it, or takes it out again.
 hl.bind(mod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(mod .. " + J", hl.dsp.focus({ direction = "down" }))
 hl.bind(mod .. " + K", hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. " + L", hl.dsp.focus({ direction = "right" }))
-hl.bind(mod .. " + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mod .. " + SHIFT + H", hl.dsp.layout("swapcol l"))
 hl.bind(mod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 hl.bind(mod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
-hl.bind(mod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mod .. " + SHIFT + L", hl.dsp.layout("swapcol r"))
+hl.bind(mod .. " + CTRL + H", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mod .. " + CTRL + L", hl.dsp.window.move({ direction = "right" }))
 
 -- Workspaces
 for i = 1, 9 do

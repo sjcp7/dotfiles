@@ -29,12 +29,13 @@ in
       zramSwap.enable = true;
 
       # For `make vm`.
-      virtualisation.vmVariant.virtualisation = {
-        cores = 4;
-        memorySize = 4096;
-        resolution = {
-          x = 1440;
-          y = 900;
+      virtualisation.vmVariant = {
+        boot.growPartition = false; # there is no partition to grow
+        virtualisation = {
+          cores = 4;
+          memorySize = 4096;
+          # NixOS adds no graphics card to ARM VMs by itself.
+          qemu.options = [ "-device virtio-gpu-pci,xres=1440,yres=900" ];
         };
       };
     }
