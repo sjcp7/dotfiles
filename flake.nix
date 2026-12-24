@@ -24,6 +24,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Zen is not in nixpkgs. macOS uses the Homebrew cask instead.
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     homebrew-core = {
       url = "github:homebrew/homebrew-core";
@@ -39,10 +46,32 @@
     { nixpkgs, ... }@inputs:
     let
       mkDarwin = import ./lib/mk-darwin.nix { inherit inputs; };
+      mkNixos = import ./lib/mk-nixos.nix { inherit inputs; };
+
+      vm42 =
+        system:
+        mkNixos "vm-42" {
+          user = "samupedr";
+          inherit system;
+        };
+      vm42Arm = vm42 "aarch64-linux";
     in
     {
       # One line per machine. The name must match a folder in hosts/.
       darwinConfigurations.murasaki = mkDarwin "murasaki" { user = "sampedro"; };
+
+      nixosConfigurations = {
+        vm-42 = vm42 "x86_64-linux"; # VirtualBox at school
+        vm-42-arm = vm42Arm; # the same VM on the Mac
+      };
+
+      # `make vm`: run the VM in a window, straight from the Mac's Nix store.
+      packages.aarch64-darwin.vm-42 =
+        (vm42Arm.extendModules {
+          modules = [
+            { virtualisation.vmVariant.virtualisation.host.pkgs = nixpkgs.legacyPackages.aarch64-darwin; }
+          ];
+        }).config.system.build.vm;
 
       # `nix fmt`
       formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;

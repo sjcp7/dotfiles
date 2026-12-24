@@ -6,4 +6,11 @@
   ];
 
   nixpkgs.config.allowUnfree = true;
+
+  # home/core/zsh.nix sets up the prompt and completion, so skip them here.
+  programs.zsh = {
+    enable = true;
+    promptInit = "";
+    enableGlobalCompInit = false;
+  };
 }

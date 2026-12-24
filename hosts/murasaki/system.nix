@@ -2,6 +2,9 @@
 {
   my.appearance.enable = true;
 
+  # Needed to build the VMs. Turn it off to free about 3 GB of memory.
+  my.linuxBuilder.enable = true;
+
   my.homebrew = {
     enable = true;
     casks = [

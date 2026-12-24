@@ -8,7 +8,14 @@
 }:
 let
   cfg = config.my.theme;
-  inherit (pkgs.stdenv.hostPlatform) isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+
+  # The full font is 1.1 GB because it has every weight and width.
+  iosevka = pkgs.runCommand "iosevka-nerd-font-basic" { } ''
+    mkdir -p $out/share/fonts/truetype
+    cp ${pkgs.nerd-fonts.iosevka}/share/fonts/truetype/NerdFonts/Iosevka/IosevkaNerdFont-{Regular,Italic,Bold,BoldItalic}.ttf \
+      $out/share/fonts/truetype/
+  '';
 
   # The full set includes 300 MB of Chinese, Japanese and Korean fonts.
   plex = pkgs.ibm-plex.override {
@@ -41,18 +48,35 @@ in
       autoEnable = false;
       targets =
         lib.genAttrs
-          [
-            "font-packages"
-            "fontconfig"
-            "fzf"
-            "ghostty"
-            "nixvim"
-            "starship"
-            "tmux"
-          ]
+          (
+            [
+              "font-packages"
+              "fontconfig"
+              "fzf"
+              "ghostty"
+              "nixvim"
+              "starship"
+              "tmux"
+            ]
+            ++ lib.optionals isLinux [
+              "foot"
+              "fuzzel"
+              "gtk"
+              "hyprland"
+              "mako"
+              "sway"
+              "waybar"
+            ]
+          )
           (_: {
             enable = true;
           });
+
+      cursor = lib.mkIf isLinux {
+        name = "Adwaita";
+        package = pkgs.adwaita-icon-theme;
+        size = 24;
+      };
 
       overlays.enable = false; # packages are configured by the system
       base16Scheme = "${pkgs.base16-schemes}/share/themes/${cfg.scheme}.yaml";
@@ -60,7 +84,7 @@ in
       fonts = {
         monospace = {
           name = "Iosevka Nerd Font";
-          package = pkgs.nerd-fonts.iosevka;
+          package = iosevka;
         };
         sansSerif = {
           name = "IBM Plex Sans";

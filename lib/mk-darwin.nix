@@ -18,22 +18,9 @@ inputs.nix-darwin.lib.darwinSystem {
     ../system/shared
     ../system/darwin
     ../hosts/${name}/system.nix
-
     { nixpkgs.hostPlatform = system; }
 
     inputs.home-manager.darwinModules.home-manager
-    {
-      home-manager = {
-        useGlobalPkgs = true;
-        useUserPackages = true;
-        # Move a file that is in the way aside instead of failing.
-        backupFileExtension = "before-nix";
-        extraSpecialArgs = { inherit inputs user; };
-        users.${user}.imports = [
-          ../home
-          ../hosts/${name}/home.nix
-        ];
-      };
-    }
+    (import ./home.nix { inherit inputs name user; })
   ];
 }

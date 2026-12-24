@@ -1,6 +1,6 @@
 HOST ?= $(shell hostname -s)
 
-.PHONY: build diff switch update apps fmt
+.PHONY: build diff switch update apps fmt vm
 
 build: ## Build without changing anything
 	nix build .#darwinConfigurations.$(HOST).system
@@ -19,3 +19,6 @@ apps: ## Update Homebrew apps
 
 fmt: ## Format the Nix files (not tsuki_config)
 	nix fmt -- flake.nix lib hosts system home
+
+vm: ## Run the 42 VM in a window (its disk is vm-42.qcow2)
+	nix run .#vm-42

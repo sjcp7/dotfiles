@@ -20,6 +20,7 @@ tsuki_config/ old ThinkPad config, kept as reference until it is ported
 | `make update` | Update pinned inputs (then `diff` and `switch`) |
 | `make apps` | Update Homebrew apps |
 | `make fmt` | Format the Nix files |
+| `make vm` | Run the 42 VM in a window (needs `my.linuxBuilder` on the Mac) |
 
 New files must be `git add`ed before Nix can see them.
 
@@ -34,6 +35,13 @@ my.nixvim.languages.rust = true;
 
 `portable/` holds plain files that also work without Nix, such as the tmux
 config and the 42 header.
+
+## The 42 VM
+
+`vm-42` is the x86 version for school, `vm-42-arm` the same VM on the Mac. The
+first login is `samupedr` with the password `changeme`; change it with `passwd`.
+Hyprland's shortcuts are in `home/desktop/hyprland/hyprland.lua`, and Sway uses
+the same ones.
 
 ## Theme
 

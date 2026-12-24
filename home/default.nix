@@ -11,7 +11,11 @@
     ./core/tmux.nix
     ./core/zsh.nix
     ./desktop/ghostty.nix
+    ./desktop/hyprland
+    ./desktop/sway.nix
     ./desktop/theme.nix
+    ./desktop/wayland.nix
+    ./desktop/zen.nix
     ./dev/agents.nix
     ./dev/c.nix
     ./dev/go.nix

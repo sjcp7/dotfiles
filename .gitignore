@@ -3,3 +3,4 @@ result-*
 out.txt
 .DS_Store
 .direnv
+*.qcow2
