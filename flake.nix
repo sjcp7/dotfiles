@@ -74,6 +74,10 @@
         }).config.system.build.vm;
 
       # `nix fmt`
-      formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
+      formatter = nixpkgs.lib.genAttrs [
+        "aarch64-darwin"
+        "aarch64-linux"
+        "x86_64-linux"
+      ] (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
     };
 }

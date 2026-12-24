@@ -20,7 +20,10 @@ tsuki_config/ old ThinkPad config, kept as reference until it is ported
 | `make update` | Update pinned inputs (then `diff` and `switch`) |
 | `make apps` | Update Homebrew apps |
 | `make fmt` | Format the Nix files |
-| `make vm` | Run the 42 VM in a window (needs `my.linuxBuilder` on the Mac) |
+| `make setup` | First run inside a fresh NixOS VM |
+| `make vm` | Mac only: try the 42 VM in a window without installing it |
+
+`build`, `diff`, `switch` and `update` work on the Mac and inside the VM.
 
 New files must be `git add`ed before Nix can see them.
 
@@ -38,9 +41,31 @@ config and the 42 header.
 
 ## The 42 VM
 
-`vm-42` is the x86 version for school, `vm-42-arm` the same VM on the Mac. The
-first login is `samupedr` with the password `changeme`; change it with `passwd`.
-`make vm` keeps the VM's files in `vm-42.qcow2`; delete that file to start fresh.
+The same steps work in UTM on the Mac and in VirtualBox at school.
+
+1. Create the VM with **EFI on**, a 30 GB disk, 4 cores and at least 4 GB of
+   memory. Use the ARM NixOS ISO in UTM (choose Virtualize) and the x86 one in
+   VirtualBox.
+2. Install NixOS from the ISO. Erase the whole disk, and name the user
+   `samupedr`.
+3. Start the new system, log in and run:
+
+   ```bash
+   nix-shell -p git gnumake
+   git clone https://github.com/sjcp7/dotfiles.git ~/nix
+   cd ~/nix && make setup
+   ```
+
+4. Restart with `sudo reboot`. From now on, use `make switch`.
+
+`make setup` saves the VM's disks in `hosts/vm-42/hardware-<system>.nix`. After
+reinstalling a VM, run it again. The password stays the one chosen in the
+installer.
+
+`make vm` is a shortcut to try changes on the Mac. It needs `my.linuxBuilder`,
+logs in as `samupedr` with the password `changeme`, and keeps its files in
+`vm-42.qcow2`; delete that file to start fresh.
+
 Hyprland's shortcuts are in `home/desktop/hyprland/hyprland.lua`, and Sway uses
 the same ones.
 
