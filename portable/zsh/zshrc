@@ -1,0 +1,60 @@
+# Plain zsh for the 42 computers. Every extra is optional.
+# Put anything only for one computer in ~/.zshrc.local.
+
+export EDITOR=vim
+typeset -U path
+path=("$HOME/.local/bin" $path)
+
+# --- History ----------------------------------------------------------------
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt share_history hist_ignore_dups
+setopt hist_ignore_space # a leading space keeps a command out of history
+
+# --- Completion -------------------------------------------------------------
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # small letters match capitals
+
+# --- Keys -------------------------------------------------------------------
+bindkey -e
+# Up and Down search the history for what is already typed.
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search '^[OB' down-line-or-beginning-search
+
+# --- Prompt: folder, git branch, then an arrow (red after an error) ---------
+autoload -Uz vcs_info
+setopt prompt_subst
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' stagedstr '+'
+zstyle ':vcs_info:git:*' unstagedstr '!'
+zstyle ':vcs_info:git:*' formats ' %F{magenta}%b%F{red}%u%c%f'
+zstyle ':vcs_info:git:*' actionformats ' %F{magenta}%b (%a)%F{red}%u%c%f'
+precmd() { vcs_info }
+PROMPT=$'\n%B%F{cyan}%~%f%b${vcs_info_msg_0_}\n%(?.%F{green}.%F{red})❯%f '
+
+# --- Shortcuts --------------------------------------------------------------
+if ls --color=auto / >/dev/null 2>&1; then alias ls='ls --color=auto'; fi
+alias ll='ls -lh' la='ls -lAh'
+
+# --- Extras, used when they exist -------------------------------------------
+# Ctrl-R searches history, Ctrl-T finds files.
+for file in key-bindings completion; do
+  [[ -r /usr/share/doc/fzf/examples/$file.zsh ]] && source /usr/share/doc/fzf/examples/$file.zsh
+done
+unset file
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# Downloaded by portable/link.sh. The colours must load last.
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  [[ -r ~/.local/share/zsh/$plugin/$plugin.zsh ]] && source ~/.local/share/zsh/$plugin/$plugin.zsh
+done
+unset plugin
+true # start with a green arrow

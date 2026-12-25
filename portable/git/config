@@ -1,0 +1,6 @@
+# Git for the 42 computers. Settings in ~/.gitconfig win over these.
+[user]
+	name = Samuel Pedro
+	email = samupedr@student.42luanda.com
+[core]
+	editor = vim

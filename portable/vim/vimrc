@@ -1,0 +1,146 @@
+" Plain Vim for the 42 computers: no plugins, nothing to install.
+" The keys match my Neovim ones. The leader key is Space.
+
+set nocompatible
+filetype plugin indent on
+syntax on
+
+" --- Look -------------------------------------------------------------------
+set number relativenumber cursorline
+set scrolloff=5
+set nowrap
+set laststatus=2 showcmd ruler
+set wildmenu
+set hlsearch incsearch
+set list listchars=tab:\ \ ,trail:·
+set background=dark
+if $COLORTERM ==# 'truecolor' && has('termguicolors')
+  set termguicolors
+endif
+" Use the last one this Vim has. retrobox is Gruvbox, from Vim 9.
+silent! colorscheme desert
+silent! colorscheme retrobox
+
+" --- Editing ----------------------------------------------------------------
+set encoding=utf-8
+set backspace=indent,eol,start
+set hidden
+set mouse=a
+set ignorecase smartcase
+set splitright splitbelow
+set ttimeoutlen=10
+set path+=**
+if has('unnamedplus')
+  set clipboard=unnamedplus
+endif
+
+" Keep undo history and swap files out of the projects.
+silent! call mkdir($HOME . '/.vim/undo', 'p', 0700)
+silent! call mkdir($HOME . '/.vim/swap', 'p', 0700)
+set undofile undodir=~/.vim/undo
+set directory=~/.vim/swap//
+
+" --- Languages --------------------------------------------------------------
+let g:c_syntax_for_h = 1        " .h files are C, not C++
+let g:user42 = 'samupedr'       " the 42 header: F1
+let g:mail42 = 'samupedr@student.42luanda.com'
+
+set tabstop=4 softtabstop=4 shiftwidth=4 expandtab autoindent
+augroup languages
+  autocmd!
+  " The Norm: real tabs, 80 columns.
+  autocmd FileType c setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4 colorcolumn=81 cindent
+  " flake8: spaces, 79 columns.
+  autocmd FileType python setlocal expandtab tabstop=4 softtabstop=4 shiftwidth=4 colorcolumn=80
+augroup END
+
+" K opens the manual in a split.
+runtime ftplugin/man.vim
+set keywordprg=:Man
+
+" --- Checking the Norm ------------------------------------------------------
+" Space x x checks the whole folder, Space x b only this file.
+" ]d and [d jump between the problems.
+
+function! s:Norminette(target) abort
+  let l:items = []
+  let l:file = ''
+  for l:line in systemlist('norminette ' . a:target)
+    " Newer versions print colours.
+    let l:line = substitute(l:line, '\e\[[0-9;]*m', '', 'g')
+    let l:name = matchstr(l:line, '^.*\ze: Error!$')
+    if !empty(l:name)
+      " It prints the name without the folder, so look for the file.
+      let l:file = filereadable(l:name) ? l:name : findfile(l:name, '**')
+      continue
+    endif
+    let l:m = matchlist(l:line, '^\(\a\+\): \(\w\+\)\s*(line:\s*\(\d\+\), col:\s*\(\d\+\)):\s*\(.*\)$')
+    if !empty(l:m)
+      call add(l:items, {'filename': l:file, 'lnum': l:m[3], 'col': l:m[4], 'vcol': 1,
+            \ 'type': l:m[1][0], 'text': l:m[2] . ': ' . l:m[5]})
+    endif
+  endfor
+  call setqflist(l:items)
+endfunction
+
+function! s:Check(target) abort
+  silent! wall
+  let l:tool = &filetype ==# 'python' ? 'flake8' : 'norminette'
+  if !executable(l:tool)
+    echohl ErrorMsg | echo l:tool . ' is not installed' | echohl None
+    return
+  endif
+  if l:tool ==# 'flake8'
+    call setqflist([], ' ', {'lines': systemlist('flake8 ' . a:target), 'efm': '%f:%l:%c: %m'})
+  else
+    call s:Norminette(a:target)
+  endif
+  let l:count = len(getqflist())
+  " Open the list without leaving the file.
+  cclose
+  if l:count
+    botright copen 8
+    wincmd p
+  endif
+  redraw
+  echo l:tool . ': ' . (l:count ? l:count . ' problem(s)' : 'OK')
+endfunction
+
+" --- Keys -------------------------------------------------------------------
+let mapleader = ' '
+nnoremap <Space> <Nop>
+
+" Files and buffers
+nnoremap <silent> <leader>e :Lexplore<CR>
+nnoremap <leader>w :write<CR>
+nnoremap <silent> <S-l> :bnext<CR>
+nnoremap <silent> <S-h> :bprevious<CR>
+nnoremap <silent> <leader>bd :bdelete<CR>
+let g:netrw_banner = 0
+let g:netrw_winsize = 25
+let g:netrw_liststyle = 3
+
+" Find. Type part of a name, then Tab.
+nnoremap <leader><Space> :find *
+nnoremap <leader>ff :find *
+nnoremap <leader>fg :Grep<Space>
+nnoremap <leader>fb :ls<CR>:buffer<Space>
+nnoremap <leader>fr :browse oldfiles<CR>
+command! -nargs=+ Grep
+      \ cgetexpr system('grep -rnIF --exclude-dir=.git -- ' . shellescape(<q-args>) . ' .')
+      \ | botright cwindow
+
+" Problems
+nnoremap <silent> <leader>xx :call <SID>Check('.')<CR>
+nnoremap <silent> <leader>xb :call <SID>Check(shellescape(expand('%')))<CR>
+nnoremap <silent> ]d :cnext<CR>
+nnoremap <silent> [d :cprevious<CR>
+
+" Move between splits
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" Esc twice clears the search highlight.
+nnoremap <silent> <Esc><Esc> :nohlsearch<CR>

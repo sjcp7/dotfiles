@@ -8,6 +8,7 @@ lib/          helpers that build a machine
 hosts/        one folder per machine: which switches are on
 system/       macOS and NixOS modules
 home/         home-manager modules (work on any OS)
+portable/     plain files for computers without Nix, such as the ones at 42
 tsuki_config/ old ThinkPad config, kept as reference until it is ported
 ```
 
@@ -68,6 +69,29 @@ logs in as `samupedr` with the password `changeme`, and keeps its files in
 
 Hyprland's shortcuts are in `home/desktop/hyprland/hyprland.lua`, and Sway uses
 the same ones.
+
+## The 42 computers (no Nix, no sudo)
+
+```bash
+git clone https://github.com/sjcp7/dotfiles.git ~/dotfiles
+~/dotfiles/portable/link.sh
+```
+
+This links the Vim, zsh, tmux and git settings into the home folder, and
+downloads two zsh plugins. Files that were already there are kept as
+`*.before-dotfiles`. Update with `git -C ~/dotfiles pull`. Settings for one
+computer only go in `~/.zshrc.local`.
+
+Vim uses the same keys as Neovim where it can:
+
+| Key | What it does |
+|---|---|
+| `F1` | Add the 42 header |
+| `Space x x` / `Space x b` | Check the folder / this file (norminette or flake8) |
+| `]d` / `[d` | Next / previous problem |
+| `Space Space` | Find a file: type part of the name, then Tab |
+| `Space f g` | Find text in the project |
+| `Space e` | File tree |
 
 ## Theme
 
