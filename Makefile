@@ -3,11 +3,19 @@ ifeq ($(shell uname),Darwin)
   HOST ?= $(shell hostname -s)
   SYSTEM = darwinConfigurations.$(HOST).system
   REBUILD = sudo darwin-rebuild switch --flake .\#$(HOST)
-else
+else ifneq ($(wildcard /etc/NIXOS),)
   HOST ?= $(shell hostname)$(if $(filter aarch64,$(shell uname -m)),-arm)
   SYSTEM = nixosConfigurations.$(HOST).config.system.build.toplevel
   REBUILD = nixos-rebuild switch --sudo --flake .\#$(HOST)
+else
+  # Any other Linux: only the home folder. Files in the way become *.before-nix.
+  HOST ?= linux
+  SYSTEM = homeConfigurations.$(HOST).activationPackage --impure
+  CURRENT = $(HOME)/.local/state/nix/profiles/home-manager
+  REBUILD = nix build .\#$(SYSTEM) && HOME_MANAGER_BACKUP_EXT=before-nix ./result/activate
+  export NIX_CONFIG = extra-experimental-features = nix-command flakes
 endif
+CURRENT ?= /run/current-system
 
 .PHONY: build diff switch update apps fmt vm setup
 
@@ -15,7 +23,7 @@ build: ## Build without changing anything
 	nix build .#$(SYSTEM)
 
 diff: build ## Show what a switch would change
-	nix store diff-closures /run/current-system ./result
+	nix store diff-closures $(CURRENT) ./result
 
 switch: ## Build and activate
 	$(REBUILD)

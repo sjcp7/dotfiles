@@ -25,7 +25,7 @@ tsuki_config/ old ThinkPad config, kept as reference until it is ported
 | `make setup` | First run inside a fresh NixOS VM |
 | `make vm` | Mac only: try the 42 VM in a window without installing it |
 
-`build`, `diff`, `switch` and `update` work on the Mac and inside the VM.
+`build`, `diff`, `switch` and `update` work on every machine with Nix.
 
 New files must be `git add`ed before Nix can see them.
 
@@ -89,6 +89,31 @@ logs in as `samupedr` with the password `changeme`, and keeps its files in
 Hyprland's shortcuts are in `home/desktop/hyprland/hyprland.lua`, and Sway uses
 the same ones.
 
+## Any other Linux with Nix
+
+This sets up the terminal (zsh, Neovim, tmux, git and `dev`) for any user, and
+leaves the rest of the system alone. It needs about 4 GB of disk space.
+
+1. Install [Nix](https://nixos.org/download) and open a new terminal.
+2. Run:
+
+   ```bash
+   nix --extra-experimental-features "nix-command flakes" shell nixpkgs#git nixpkgs#gnumake
+   git clone https://github.com/sjcp7/dotfiles.git ~/nix
+   cd ~/nix && make switch
+   ```
+
+3. Make zsh your shell, then log out and back in:
+
+   ```bash
+   echo ~/.nix-profile/bin/zsh | sudo tee -a /etc/shells
+   sudo chsh -s ~/.nix-profile/bin/zsh "$USER"
+   ```
+
+Files that were in the way are kept as `*.before-nix`. The switches are in
+`hosts/linux/home.nix`. `make` is not installed for good: use the system's, or
+the first command above.
+
 ## The 42 computers (no Nix, no sudo)
 
 ```bash
@@ -131,3 +156,5 @@ A newly added program must be listed under `targets` there to be themed.
 - **A module:** create a file with a `my.<name>.enable` option, import it in
   `home/default.nix`, and turn it on in `hosts/<name>/home.nix`.
 - **A Mac:** create `hosts/<name>/` and add a line to `flake.nix`.
+- **A Linux machine with its own switches:** the same, with `mkHome`. Then use
+  `make switch HOST=<name>`.

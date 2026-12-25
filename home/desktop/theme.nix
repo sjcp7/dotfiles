@@ -8,7 +8,10 @@
 }:
 let
   cfg = config.my.theme;
-  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
+
+  # Only change the look of a desktop this config sets up, not Ubuntu's own.
+  ownDesktop = config.my.wayland.enable;
 
   # The full font is 1.1 GB because it has every weight and width.
   iosevka = pkgs.runCommand "iosevka-nerd-font-basic" { } ''
@@ -58,7 +61,7 @@ in
               "starship"
               "tmux"
             ]
-            ++ lib.optionals isLinux [
+            ++ lib.optionals ownDesktop [
               "foot"
               "fuzzel"
               "gtk"
@@ -72,7 +75,7 @@ in
             enable = true;
           });
 
-      cursor = lib.mkIf isLinux {
+      cursor = lib.mkIf ownDesktop {
         name = "Adwaita";
         package = pkgs.adwaita-icon-theme;
         size = 24;

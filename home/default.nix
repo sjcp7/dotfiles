@@ -1,5 +1,6 @@
 # Loads every home module. Each one stays off until a host enables it.
 {
+  lib,
   pkgs,
   user,
   ...
@@ -27,8 +28,9 @@
   ];
 
   home.username = user;
-  home.homeDirectory =
-    if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${user}" else "/home/${user}";
+  home.homeDirectory = lib.mkDefault (
+    if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${user}" else "/home/${user}"
+  );
 
   programs.home-manager.enable = true;
 }

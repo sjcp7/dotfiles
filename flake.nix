@@ -47,6 +47,7 @@
     let
       mkDarwin = import ./lib/mk-darwin.nix { inherit inputs; };
       mkNixos = import ./lib/mk-nixos.nix { inherit inputs; };
+      mkHome = import ./lib/mk-home.nix { inherit inputs; };
 
       vm42 =
         system:
@@ -71,6 +72,9 @@
         vm-42 = vm42 "x86_64-linux"; # VirtualBox at school
         vm-42-arm = vm42Arm; # the same VM on the Mac
       };
+
+      # Any other Linux with Nix: only the home folder.
+      homeConfigurations.linux = mkHome "linux";
 
       # `make vm`: run the VM in a window, straight from the Mac's Nix store.
       packages.aarch64-darwin.vm-42 =
