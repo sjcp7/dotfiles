@@ -2,6 +2,7 @@
 {
   my = {
     cli.enable = true;
+    direnv.enable = true;
     ghostty.enable = true;
     git.enable = true;
     theme.enable = true;
@@ -26,6 +27,9 @@
       python.enable = true;
     };
   };
+
+  # Claude Code's own settings for one computer.
+  programs.git.ignores = [ "**/.claude/settings.local.json" ];
 
   # OrbStack's command-line tools.
   programs.zsh.profileExtra = ''

@@ -55,6 +55,13 @@
           inherit system;
         };
       vm42Arm = vm42 "aarch64-linux";
+
+      # The systems that get dev shells and `nix fmt`.
+      forAllSystems = nixpkgs.lib.genAttrs [
+        "aarch64-darwin"
+        "aarch64-linux"
+        "x86_64-linux"
+      ];
     in
     {
       # One line per machine. The name must match a folder in hosts/.
@@ -73,11 +80,16 @@
           ];
         }).config.system.build.vm;
 
+      # One shell per folder in templates/, used by the `dev` command.
+      devShells = forAllSystems (
+        system:
+        builtins.mapAttrs (
+          name: _:
+          ((import ./templates/${name}/flake.nix).outputs { inherit nixpkgs; }).devShells.${system}.default
+        ) (builtins.readDir ./templates)
+      );
+
       # `nix fmt`
-      formatter = nixpkgs.lib.genAttrs [
-        "aarch64-darwin"
-        "aarch64-linux"
-        "x86_64-linux"
-      ] (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
+      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
     };
 }

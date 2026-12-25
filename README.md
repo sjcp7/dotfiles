@@ -8,6 +8,7 @@ lib/          helpers that build a machine
 hosts/        one folder per machine: which switches are on
 system/       macOS and NixOS modules
 home/         home-manager modules (work on any OS)
+templates/    tools for a project, one folder per language
 portable/     plain files for computers without Nix, such as the ones at 42
 tsuki_config/ old ThinkPad config, kept as reference until it is ported
 ```
@@ -27,6 +28,24 @@ tsuki_config/ old ThinkPad config, kept as reference until it is ported
 `build`, `diff`, `switch` and `update` work on the Mac and inside the VM.
 
 New files must be `git add`ed before Nix can see them.
+
+## Project tools
+
+Run `dev` once in a project. Its tools then load when you enter the folder and
+go away when you leave.
+
+```bash
+dev c               # also: go, java, node, python
+dev java --own      # the project gets its own flake.nix
+```
+
+- **`dev c`** uses the shared tools in `templates/c/flake.nix`. Git ignores the
+  file it adds, so nothing extra ends up in a 42 project.
+- **`--own`** copies that `flake.nix` into the project, to change and commit. Its
+  versions stay the same until you run `nix flake update` there.
+
+To add a tool, put its name in the `packages` list of the `flake.nix`. To add a
+language, copy a folder in `templates/`.
 
 ## Neovim
 

@@ -7,6 +7,7 @@
 {
   imports = [
     ./core/cli.nix
+    ./core/direnv.nix
     ./core/git.nix
     ./core/tmux.nix
     ./core/zsh.nix

@@ -2,6 +2,7 @@
 {
   my = {
     cli.enable = true;
+    direnv.enable = true;
     ghostty.enable = true;
     git = {
       enable = true;

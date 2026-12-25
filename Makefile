@@ -27,7 +27,7 @@ apps: ## Mac only: update Homebrew apps
 	brew upgrade
 
 fmt: ## Format the Nix files (not tsuki_config)
-	nix fmt -- flake.nix lib hosts system home
+	nix fmt -- flake.nix lib hosts system home templates
 
 vm: ## Mac only: run the 42 VM in a window (its disk is vm-42.qcow2)
 	nix run .#vm-42
