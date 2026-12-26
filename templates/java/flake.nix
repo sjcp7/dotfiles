@@ -22,13 +22,13 @@
           default = pkgs.mkShellNoCC {
             name = "java";
             packages = with pkgs; [
-              jdk
-              gradle
+              jdk25
+              gradle_9 # Gradle 8 does not run on Java 25
               maven
             ];
 
-            # For another version, change `jdk` here and above, e.g. to jdk25.
-            JAVA_HOME = pkgs.jdk.home;
+            # For another version, change `jdk25` here and above, e.g. to jdk21.
+            JAVA_HOME = pkgs.jdk25.home;
           };
         }
       );
