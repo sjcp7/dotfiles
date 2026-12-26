@@ -22,6 +22,7 @@
     ./dev/c.nix
     ./dev/go.nix
     ./dev/java.nix
+    ./dev/kotlin.nix
     ./dev/node.nix
     ./dev/python.nix
     ./nixvim

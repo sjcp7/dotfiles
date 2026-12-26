@@ -23,6 +23,7 @@
       c.enable = true;
       go.enable = true;
       java.enable = true;
+      kotlin.enable = true;
       node.enable = true;
       python.enable = true;
     };
