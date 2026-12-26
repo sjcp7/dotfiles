@@ -26,6 +26,7 @@
       kotlin.enable = true;
       node.enable = true;
       python.enable = true;
+      sqlite.enable = true;
     };
   };
 

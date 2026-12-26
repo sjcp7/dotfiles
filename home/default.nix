@@ -25,6 +25,7 @@
     ./dev/kotlin.nix
     ./dev/node.nix
     ./dev/python.nix
+    ./dev/sqlite.nix
     ./nixvim
   ];
 
