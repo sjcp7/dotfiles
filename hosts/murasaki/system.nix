@@ -29,6 +29,7 @@
       "discord"
       "epic-games"
       "spotify"
+      "steam"
       "transmission"
       "whatsapp"
     ];
