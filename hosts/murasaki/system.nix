@@ -21,6 +21,7 @@
       "intellij-idea"
       "iterm2"
       "orbstack"
+      "t3-code"
       "utm"
       "visual-studio-code"
 
